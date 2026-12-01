@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pod Law</title>
+  <meta name="description" content="The binding decrees of the pod.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --table: #1c130c;
+      --parchment: #f1e2bc;
+      --parchment-dark: #d9bf86;
+      --ink: #2b1a0e;
+      --ink-red: #7a1712;
+      --wood-light: #8a5a2b;
+      --wood-dark: #3d2410;
+      --gold: #c9a24a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 48px 16px;
+      background:
+        radial-gradient(ellipse at center, #3a2615 0%, var(--table) 70%);
+      color: var(--ink);
+      font-family: "IM Fell English", Georgia, serif;
+    }
+
+    .scroll {
+      width: 100%;
+      max-width: 640px;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
+    }
+
+    /* Wooden rods at the top and bottom of the scroll */
+    .rod {
+      position: relative;
+      height: 28px;
+      margin: 0 6px;
+      border-radius: 14px;
+      background: linear-gradient(to bottom,
+        var(--wood-dark) 0%, var(--wood-light) 35%, #b07a42 50%,
+        var(--wood-light) 65%, var(--wood-dark) 100%);
+      z-index: 2;
+    }
+
+    .rod::before,
+    .rod::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 26px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f3d98a, var(--gold) 45%, #6e5218 100%);
+    }
+
+    .rod::before { left: -6px; }
+    .rod::after { right: -6px; }
+
+    /* The unrolling parchment. A script animates .paper's height so the
+       bottom rod, which sits directly beneath it, always tracks the paper edge. */
+    .paper {
+      margin: -4px 24px;
+      overflow: hidden;
+    }
+
+    .js .paper { height: 0; }
+
+    .js .paper.unrolling {
+      animation: unroll 2.4s cubic-bezier(0.55, 0.05, 0.3, 1) 0.3s forwards;
+    }
+
+    @keyframes unroll {
+      to { height: var(--paper-height); }
+    }
+
+    .paper-inner {
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.35), transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(120, 80, 30, 0.25), transparent 55%),
+        linear-gradient(to right, var(--parchment-dark), var(--parchment) 8%, var(--parchment) 92%, var(--parchment-dark));
+      box-shadow:
+        inset 0 0 40px rgba(110, 70, 20, 0.45),
+        inset 0 12px 16px -8px rgba(0, 0, 0, 0.45),
+        inset 0 -12px 16px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    .decree {
+      padding: 48px 56px 40px;
+    }
+
+    .heading {
+      margin: 0;
+      text-align: center;
+      font-family: "UnifrakturMaguntia", "IM Fell English", serif;
+      font-weight: normal;
+      font-size: clamp(2.2rem, 7vw, 3.2rem);
+      color: var(--ink-red);
+    }
+
+    .subheading {
+      margin: 4px 0 0;
+      text-align: center;
+      font-style: italic;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .flourish {
+      display: block;
+      margin: 20px auto 28px;
+      width: 60%;
+      height: 14px;
+      color: var(--ink);
+    }
+
+    .date {
+      margin: 0 0 16px;
+      font-style: italic;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .body {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+      line-height: 1.65;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .body:first-of-type::first-letter {
+      float: left;
+      margin: 6px 8px 0 0;
+      font-family: "UnifrakturMaguntia", serif;
+      font-size: 4.2rem;
+      line-height: 0.8;
+      color: var(--ink-red);
+    }
+
+    .sentence {
+      font-style: italic;
+    }
+
+    .jeff {
+      font-family: "UnifrakturMaguntia", serif;
+      font-style: normal;
+      font-size: 1.35em;
+      color: var(--ink-red);
+    }
+
+    .signoff {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 32px;
+      gap: 16px;
+    }
+
+    .signature {
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    .signature-line {
+      display: block;
+      width: 180px;
+      max-width: 100%;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 6px;
+      font-family: "UnifrakturMaguntia", serif;
+      font-style: normal;
+      font-size: 1.6rem;
+      text-align: center;
+    }
+
+    /* Wax seal */
+    .seal {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%;
+      background: radial-gradient(circle at 35% 30%, #c0392b, #8e1b12 55%, #5a0d08 100%);
+      box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 6px rgba(0, 0, 0, 0.15),
+        inset 0 0 0 9px rgba(255, 255, 255, 0.08);
+      color: rgba(255, 220, 200, 0.75);
+      font-family: "UnifrakturMaguntia", serif;
+      font-size: 2.2rem;
+      transform: rotate(-12deg);
+    }
+
+    @media (max-width: 520px) {
+      .decree { padding: 36px 24px 32px; }
+      .body { font-size: 1.05rem; text-align: left; }
+      .paper { margin: -4px 14px; }
+      .seal { width: 68px; height: 68px; font-size: 1.7rem; }
+    }
+  </style>
+  <script>
+    // Hide the paper until the unroll starts. Without JavaScript the scroll simply renders open.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js");
+    }
+  </script>
+</head>
+<body>
+  <main class="scroll">
+    <div class="rod" aria-hidden="true"></div>
+
+    <div class="paper">
+      <div class="paper-inner">
+        <article class="decree">
+          <h1 class="heading">Pod Law</h1>
+          <p class="subheading">Decree the First &middot; On the Matter of Tutors</p>
+
+          <svg class="flourish" viewBox="0 0 300 14" aria-hidden="true">
+            <path d="M0 7 H120 M180 7 H300" stroke="currentColor" stroke-width="1"/>
+            <path d="M150 1 L157 7 L150 13 L143 7 Z" fill="currentColor"/>
+            <circle cx="132" cy="7" r="2" fill="currentColor"/>
+            <circle cx="168" cy="7" r="2" fill="currentColor"/>
+          </svg>
+
+          <p class="date">Tuesday the First of December, AD 2026.</p>
+
+          <p class="body">
+            It is hereby decreed by the pod that tutors are banned henceforth from any games
+            taken place under the tutelage of this pod. Tutors are defined as any card which
+            allows a player to search their library and fetch a specific card, either to the
+            top of their library, their hand, or the battlefield&hellip;
+          </p>
+
+          <p class="body sentence">
+            Anyone found in violation of this rule shall be sentenced to a flogging by
+            <span class="jeff">Jeff</span>.
+          </p>
+
+          <div class="signoff">
+            <div class="signature">
+              <span class="signature-line">The Pod</span>
+              So it is written, so it shall be done.
+            </div>
+            <div class="seal" aria-label="Wax seal of the pod">P</div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="rod" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    // Unroll once the page and fonts have loaded, so the measured height matches the final layout.
+    if (document.documentElement.classList.contains("js")) {
+      window.addEventListener("load", function () {
+        document.fonts.ready.then(function () {
+          var paper = document.querySelector(".paper");
+          paper.style.setProperty("--paper-height", paper.scrollHeight + "px");
+          paper.classList.add("unrolling");
+          // Release the fixed height afterwards so the paper still fits if the window is resized.
+          paper.addEventListener("animationend", function () {
+            paper.classList.remove("unrolling");
+            paper.style.height = "auto";
+          });
+        });
+      });
+    }
+  </script>
+</body>
+</html>
