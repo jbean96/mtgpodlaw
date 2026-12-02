@@ -22,6 +22,13 @@
 
     * { box-sizing: border-box; }
 
+    /* On html, not body, so overscroll past the page edges shows the table rather than white */
+    html {
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse at center, #3a2615 0%, var(--table) 70%) var(--table);
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -29,8 +36,6 @@
       justify-content: center;
       align-items: flex-start;
       padding: 48px 16px;
-      background:
-        radial-gradient(ellipse at center, #3a2615 0%, var(--table) 70%);
       color: var(--ink);
       font-family: "IM Fell English", Georgia, serif;
     }
